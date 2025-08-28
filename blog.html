@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chaotic Good Guild – Blog</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">
+            <img src="images/cgg_star.png" alt="CGG Star" class="logo-icon">
+            <span>Chaotic&nbsp;Good&nbsp;Guild</span>
+        </a>
+        <div class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</div>
+        <ul id="navList">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="alignment.html">Alignment Test</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="calendar.html">Calendar</a></li>
+        </ul>
+    </nav>
+    <section class="hero" style="min-height:50vh;">
+        <h1 style="color:var(--color-gold);">Guild Blog</h1>
+        <p style="max-width:650px;">Our essays and stories section is under construction. Soon, you’ll be able to dive into thought‑provoking articles written by guild members on kindness, chaos, creativity and courage.</p>
+    </section>
+    <footer>
+        <p>© <span id="year"></span> Chaotic Good Guild. All rights reserved.</p>
+    </footer>
+    <script src="js/main.js"></script>
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

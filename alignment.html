@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chaotic Good Guild – Alignment Test</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+      /* Additional styles specific to the test page */
+      main {
+        padding: 6rem 1rem 4rem;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .test-header {
+        margin-bottom: 2rem;
+      }
+      .instructions {
+        margin-bottom: 1.5rem;
+        color: #bdbaff;
+        font-size: 0.95rem;
+      }
+      .progress {
+        width: 100%;
+        height: 12px;
+        border-radius: 6px;
+        background: rgba(255,255,255,0.1);
+        overflow: hidden;
+        margin-bottom: 1.5rem;
+      }
+      .progress-bar {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(to right, var(--color-purple), var(--color-gold));
+        transition: width 0.3s ease;
+      }
+      .question-card {
+        background: var(--color-dark-card);
+        border: 1px solid var(--color-dark-border);
+        border-radius: 15px;
+        padding: 2rem;
+        backdrop-filter: blur(6px);
+        margin-bottom: 1.5rem;
+      }
+      .question-card h2 {
+        font-size: 1.25rem;
+        margin: 0 0 1rem;
+        color: var(--color-gold);
+      }
+      .options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+      }
+      .options label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.75rem;
+        border-radius: 8px;
+        border: 1px solid var(--color-dark-border);
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: background 0.3s, color 0.3s;
+        text-align: center;
+      }
+      .options input {
+        display: none;
+      }
+      .options input:checked + label {
+        background: var(--color-gold);
+        color: #000;
+      }
+      .nav-buttons {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .nav-buttons .btn {
+        flex: 1;
+      }
+      /* Email gate */
+      .email-gate {
+        background: var(--color-dark-card);
+        border: 1px solid var(--color-dark-border);
+        border-radius: 15px;
+        padding: 2rem;
+        backdrop-filter: blur(6px);
+        text-align: center;
+      }
+      .email-gate input[type="email"] {
+        width: 100%;
+        padding: 0.75rem;
+        margin-bottom: 1rem;
+        border-radius: 6px;
+        border: 1px solid var(--color-dark-border);
+        background: rgba(255,255,255,0.1);
+        color: #fff;
+      }
+      .email-gate input[type="email"]::placeholder {
+        color: #bbb;
+      }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">
+            <img src="images/cgg_star.png" alt="CGG Star" class="logo-icon">
+            <span>Chaotic&nbsp;Good&nbsp;Guild</span>
+        </a>
+        <div class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</div>
+        <ul id="navList">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="alignment.html">Alignment Test</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="calendar.html">Calendar</a></li>
+        </ul>
+    </nav>
+    <main>
+        <div class="test-header">
+            <h1>Alignment Test</h1>
+            <p class="instructions">
+                Answer the following 30 statements honestly. Select the option that best reflects your level of agreement (1 – Strongly Disagree to 4 – Strongly Agree). Two of these questions are attention checks to ensure careful responses. Your progress is displayed below.
+            </p>
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+        <div id="questionContainer"></div>
+        <div id="navigationButtons" class="nav-buttons"></div>
+        <div id="emailGate" class="email-gate" style="display:none;">
+            <h2>Enter your email to see your results</h2>
+            <input type="email" id="emailInput" placeholder="you@example.com" required>
+            <button class="btn btn-primary" id="submitEmail">Get Results</button>
+        </div>
+        <div id="resultsContainer" style="display:none;"></div>
+    </main>
+
+    <footer>
+        <p>© <span id="year"></span> Chaotic Good Guild. All rights reserved.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/alignment.js"></script>
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chaotic Good Guild – Fortune Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+      #fortuneBox {
+        max-width: 600px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background: var(--color-dark-card);
+        border: 1px solid var(--color-dark-border);
+        border-radius: 15px;
+        backdrop-filter: blur(6px);
+        text-align: center;
+      }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">
+            <img src="images/cgg_star.png" alt="CGG Star" class="logo-icon">
+            <span>Chaotic&nbsp;Good&nbsp;Guild</span>
+        </a>
+        <div class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</div>
+        <ul id="navList">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="alignment.html">Alignment Test</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="calendar.html">Calendar</a></li>
+        </ul>
+    </nav>
+    <section class="hero" style="min-height:40vh;">
+        <h1 style="color:var(--color-gold);">Fortune Generator</h1>
+        <p>Need a quick buff or affirmation? Click the button below to receive a random fortune.</p>
+    </section>
+    <div id="fortuneBox">
+        <p id="fortuneText">Your fortune awaits...</p>
+        <button id="getFortune" class="btn btn-primary">Generate Fortune</button>
+    </div>
+    <footer>
+        <p>© <span id="year"></span> Chaotic Good Guild. All rights reserved.</p>
+    </footer>
+    <script src="js/main.js"></script>
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+      // Simple fortune generator
+      const fortunes = [
+        'Embrace the chaos and find clarity in creativity.',
+        'Kindness is your weapon; wield it bravely.',
+        'A clever plan today opens doors tomorrow.',
+        'Courage blossoms when fear is faced head on.',
+        'Rebel with a cause; your compassion changes worlds.',
+        'The stars align with your chaotic good heart.',
+        'Your light will guide others through the darkness.',
+        'Adventure awaits; trust your instincts.',
+        'Change is the only constant—lead the charge.',
+        'Your uniqueness is your superpower.'
+      ];
+      const fortuneText = document.getElementById('fortuneText');
+      document.getElementById('getFortune').addEventListener('click', () => {
+        const random = fortunes[Math.floor(Math.random() * fortunes.length)];
+        fortuneText.textContent = random;
+      });
+    </script>
+</body>
+</html>
